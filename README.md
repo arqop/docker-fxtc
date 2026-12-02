@@ -6,7 +6,7 @@ Runtime image for the official fxtc daemon using upstream prebuilt binaries. No 
 
 - Source: https://github.com/fxtc/fxtc
 - Release: 0.18.1.1-fxtc
-- Image: `ghcr.io/arqop/fxtc:v0.18.1.1-fxtc` (`linux/amd64`)
+- Image: `ghcr.io/arqop/fxtc:v0.18.1.1-fxtc-arqop1` (`linux/amd64`)
 - Runtime: UID/GID 10001, home `/home/fxtc`, data `/home/fxtc/.fxtc`
 - P2P `9468`; RPC `9469` remains container-local.
 
@@ -19,3 +19,7 @@ The config explicitly binds P2P to IPv4 `0.0.0.0`. A published port alone does n
 ## Publish
 
 The Dockerfile pins and SHA-256 verifies each upstream binary archive (both Unitus binaries are verified separately). Push a version tag such as `v0.18.1.1-fxtc` to build and publish the version plus `latest` to GHCR. The daemon runs directly as the entrypoint; it uses the matching home and data paths without a wrapper script.
+
+## RPC credentials and access
+
+The daemon reads unique `FXTC_RPC_USER` and `FXTC_RPC_PASSWORD` values from the parent `/mnt/disk6/arqop/.env` through read-only Compose secrets. Its entrypoint applies them to `/home/fxtc/.fxtc/fxtc.conf` at startup and keeps that file at mode 0600. RPC is restricted to loopback and the dedicated `10.240.17.0/24` backend network; RPC is not published on the host. P2P remains published on the coin's existing port. To rotate credentials, update those two values in the root `.env` and recreate `fxtc` with `docker compose up -d fxtc` from `/mnt/disk6/arqop`; a plain container restart does not refresh Compose secrets.

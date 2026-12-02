@@ -1,10 +1,34 @@
+secrets:
+  fxtc_rpc_user:
+    environment: FXTC_RPC_USER
+  fxtc_rpc_password:
+    environment: FXTC_RPC_PASSWORD
+
 services:
   fxtc:
-    image: ghcr.io/arqop/fxtc:v0.18.1.1-fxtc
+    image: ghcr.io/arqop/fxtc:v0.18.1.1-fxtc-arqop1
     restart: unless-stopped
     user: "10001:10001"
+    environment:
+      RPC_DAEMON: /usr/local/bin/fxtcd
+      RPC_CONF_FILE: /home/fxtc/.fxtc/fxtc.conf
+    secrets:
+      - source: fxtc_rpc_user
+        target: rpc_user
+      - source: fxtc_rpc_password
+        target: rpc_password
     ports:
       - "9468:9468"
     volumes:
       - ./fxtc-data:/home/fxtc/.fxtc
-      - ./fxtc.conf:/home/fxtc/.fxtc/fxtc.conf:ro
+      - ./fxtc.conf:/home/fxtc/.fxtc/fxtc.conf:rw
+    networks:
+      fxtc_rpc_backend:
+        ipv4_address: 10.240.17.2
+
+networks:
+  fxtc_rpc_backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "10.240.17.0/24"

@@ -11,9 +11,10 @@ COPY --from=fetch /tmp/bin/fxtc-cli /usr/local/bin/fxtc-cli
 COPY licenses/upstream-COPYING /usr/share/doc/fxtc/upstream-COPYING
 ENV HOME=/home/fxtc
 WORKDIR /home/fxtc
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/fxtc/.fxtc"]
 EXPOSE 9468
 HEALTHCHECK --interval=5m --timeout=10s --start-period=2m --retries=3 CMD fxtc-cli -datadir=/home/fxtc/.fxtc getblockcount >/dev/null || exit 1
-ENTRYPOINT ["fxtcd"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["-datadir=/home/fxtc/.fxtc", "-conf=/home/fxtc/.fxtc/fxtc.conf", "-printtoconsole"]
