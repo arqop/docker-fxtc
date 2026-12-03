@@ -21,7 +21,6 @@ services:
       - "9468:9468"
     volumes:
       - ./fxtc-data:/home/fxtc/.fxtc
-      - ./fxtc.conf:/home/fxtc/.fxtc/fxtc.conf:rw
     networks:
       fxtc_rpc_backend:
         ipv4_address: 10.240.17.2
