@@ -1,5 +1,7 @@
 # fxtc
 
+[![Image build](https://github.com/arqop/docker-fxtc/actions/workflows/publish.yml/badge.svg)](https://github.com/arqop/docker-fxtc/actions/workflows/publish.yml)
+
 The Dockerfiles, Compose sample, and documentation in this repository are MIT licensed (see `LICENSE`). The upstream daemon binaries retain their upstream license; the upstream license text is included at `/usr/share/doc/fxtc/upstream-COPYING` in the image and in `licenses/upstream-COPYING` here.
 
 Runtime image for the official fxtc daemon using upstream prebuilt binaries. No coin source compilation.
